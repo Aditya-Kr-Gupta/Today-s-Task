@@ -1,0 +1,136 @@
+:root {
+    --primary: #6366f1;
+    --accent: #818cf8;
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+}
+
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; transition: 0.3s; }
+
+/* Buttons */
+.btn-primary { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn-secondary { background: transparent; color: var(--text); border: 1px solid #334155; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-right: 10px; }
+
+/* Focus Mode */
+body.focus-mode .sidebar, body.focus-mode .header { display: none; }
+body.focus-mode #exitFocusBtn { display: block; }
+.exit-focus { position: fixed; top: 20px; right: 20px; z-index: 9999; display: none; opacity: 0.7; }
+.exit-focus:hover { opacity: 1; }
+
+/* Layout */
+.header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: var(--card); border-bottom: 1px solid #334155; }
+.logo span { color: var(--primary); }
+.container {
+    display: flex;
+    height: calc(100vh - 75px);
+    width: 100%;
+}
+
+.sidebar {
+    width: 380px;
+    min-width: 380px; /* Prevents sidebar from shrinking */
+    background: var(--card);
+    padding: 1.5rem;
+    overflow-y: auto;
+    border-right: 1px solid #334155;
+}
+
+/* Today's Task & Clock */
+.today-task-card { background: #334155; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; }
+.flip-clock { display: flex; gap: 10px; margin-top: 15px; justify-content: center; }
+.flip-unit { background: #0f172a; padding: 10px; border-radius: 6px; text-align: center; min-width: 60px; }
+.flip-unit span { display: block; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+.flip-unit label { font-size: 0.7rem; text-transform: uppercase; color: #94a3b8; }
+
+/* Video List */
+.video-list { list-style: none; padding: 0; }
+.video-item { padding: 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
+.video-item:hover { background: #334155; }
+.video-item.active { background: #312e81; border-left: 4px solid var(--primary); }
+
+/* Progress Bar */
+.progress-section { margin-bottom: 2rem; }
+.progress-meta { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+.progress-bar { background: #334155; height: 8px; border-radius: 4px; }
+#progressFill { background: var(--primary); height: 100%; border-radius: 4px; transition: 0.5s; }
+
+/* Admin Modal */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; }
+.modal-content { background: var(--card); width: 90%; max-width: 800px; padding: 2rem; border-radius: 15px; max-height: 80vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.admin-section input { width: 100%; padding: 10px; margin: 10px 0; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 5px; }
+.admin-video-list { margin-top: 1rem; border-top: 1px solid #334155; }
+.admin-v-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 0.8rem; }
+
+.content {
+    flex: 1; /* Takes up all remaining space */
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers the video horizontally */
+    overflow-y: auto;
+    background: var(--bg);
+}
+
+.video-wrapper {
+    width: 100%;
+    max-width: 1100px; /* Limits size on ultra-wide screens */
+    aspect-ratio: 16 / 9; /* Keeps the 16:9 cinematic ratio */
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-info {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 1.5rem;
+    text-align: left; /* Aligns title with the left edge of the video */
+}
+
+#videoTitle {
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--text);
+}
+
+/* --- Focus Mode Refinement --- */
+body.focus-mode .sidebar, 
+body.focus-mode .header { 
+    display: none; 
+}
+
+body.focus-mode .content {
+    padding: 0;
+    justify-content: center; /* Centers video vertically in focus mode */
+    height: 100vh;
+}
+
+body.focus-mode .video-wrapper {
+    max-width: 90%; /* Larger video in focus mode */
+    border-radius: 0; /* Optional: square edges for immersive feel */
+}
+/* Ensure the player container can switch types */
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+.hidden { display: none !important; }
+
+.video-inputs input[type="file"] {
+    background: #334155;
+    border: 1px dashed var(--primary);
+    padding: 5px;
+    cursor: pointer;
+}

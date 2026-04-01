@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java DSA Course Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="exitFocusBtn" class="btn-primary exit-focus" onclick="toggleFocus()">✕ Exit Focus Mode</button>
+
+    <header class="header">
+        <div class="logo">🚀 DSA <span>Pro</span></div>
+        <div class="header-actions">
+            <button class="btn-secondary" onclick="openAdmin()">Admin</button>
+            <button id="focusBtn" class="btn-primary" onclick="toggleFocus()">Focus Mode</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="today-task-card">
+                <h3>Today's Mission</h3>
+                <p id="taskDisplay">No task set.</p>
+                <div class="flip-clock" id="clock">
+                    <div class="flip-unit"><span id="hours">00</span><label>Hrs</label></div>
+                    <div class="flip-unit"><span id="minutes">00</span><label>Min</label></div>
+                    <div class="flip-unit"><span id="seconds">00</span><label>Sec</label></div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-meta">
+                    <span>Progress</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar"><div id="progressFill"></div></div>
+            </div>
+            
+            <ul id="videoList" class="video-list"></ul>
+        </aside>
+
+        <main class="content">
+            <div class="video-wrapper">
+                <iframe id="mainPlayer" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <h2 id="videoTitle">Select a video to begin</h2>
+            </div>
+        </main>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Dashboard</h2>
+                <button onclick="closeAdmin()">✕</button>
+            </div>
+<div class="admin-grid">
+    <div class="admin-section">
+        <h3>Set Today's Task</h3>
+        <input type="text" id="adminTaskInput" placeholder="Enter task name...">
+        <input type="datetime-local" id="adminTaskTime">
+        <button class="btn-primary" onclick="saveTask()">Update Task</button>
+    </div>
+    <div class="admin-section">
+        <h3>Manage Videos</h3>
+        <div class="video-inputs">
+            <input type="text" id="vTitle" placeholder="Video Title">
+            <input type="text" id="vId" placeholder="YouTube ID (Optional)">
+            <p style="font-size: 0.8rem; margin: 5px 0;">OR select local file:</p>
+            <input type="file" id="vLocal" accept="video/*" style="font-size: 0.8rem;">
+            <button class="btn-primary" style="margin-top: 10px; width: 100%;" onclick="addVideo()">Add to Playlist</button>
+        </div>
+        <div id="adminVideoList" class="admin-video-list"></div>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
